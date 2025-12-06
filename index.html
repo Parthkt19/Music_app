@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gujarati Songs Player</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      padding: 20px;
+    }
+    .player {
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background: #444;
+      color: #fff;
+    }
+    button:hover {
+      background: #666;
+    }
+    select {
+      padding: 10px;
+      margin: 5px 0;
+      width: 100%;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Gujarati Songs Player</h1>
+
+  <label for="trackSelect">Choose a song:</label>
+  <select id="trackSelect">
+    <option value="Radha_Ne_Kaan_Kare_Vaat.mp3">Radha Ne Kaan Kare Vaat</option>
+    <option value="Kano_Dwarika_Vado.mp3">Kano Dwarika Vado</option>
+    <option value="Dwarika_No_Naath_Gujarati_Song.mp3">Dwarika No Naath</option>
+  </select>
+
+  <div class="player">
+    <audio id="audioPlayer" controls>
+      <source id="audioSource" src="Radha_Ne_Kaan_Kare_Vaat.mp3" type="audio/mp3">
+    </audio>
+  </div>
+
+  <button onclick="playSong()">Play</button>
+  <button onclick="pauseSong()">Pause</button>
+
+  <script>
+    const audioPlayer = document.getElementById("audioPlayer");
+    const audioSource = document.getElementById("audioSource");
+    const trackSelect = document.getElementById("trackSelect");
+
+    trackSelect.addEventListener("change", function() {
+      audioSource.src = this.value;
+      audioPlayer.load();
+      audioPlayer.play();
+    });
+
+    function playSong() {
+      audioPlayer.play();
+    }
+
+    function pauseSong() {
+      audioPlayer.pause();
+    }
+  </script>
+
+</body>
+</html>
